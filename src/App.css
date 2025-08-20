@@ -1,0 +1,102 @@
+:root{
+--reset: linear-gradient(135deg,#6366f1,#4338ca);
+}
+
+
+*{box-sizing: border-box; margin:0; padding:0}
+html,body,#root{height:100%}
+body{
+font-family: 'Poppins', sans-serif;
+background: var(--bg);
+color: #04101b;
+display:flex;
+background-color: #fbfeff;
+align-items:center;
+justify-content:center;
+padding:24px;
+}
+
+
+.container{
+width:100%;
+max-width:720px;
+background: var(--card);
+backdrop-filter: blur(18px) saturate(180%);
+border: 1px solid rgba(255,255,255,0.2);
+padding:30px;
+border-radius:24px;
+box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+animation: fadeIn 0.7s ease-in-out;
+}
+
+
+@keyframes fadeIn {
+from {opacity:0; transform: translateY(20px)}
+to {opacity:1; transform: translateY(0)}
+}
+
+
+.header h1{
+margin-bottom:8px;
+font-size:2.2rem;
+background: linear-gradient(90deg,#06b6d4,#3b82f6);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+text-align:center;
+}
+.header p{color:var(--muted); text-align:center; font-size:1rem}
+
+
+.buttons{display:flex;gap:16px;margin-top:22px}
+.btn{
+flex:1;
+padding:16px 20px;
+border-radius:16px;
+border: none;
+cursor:pointer;
+font-weight:600;
+font-size:18px;
+transition: all .2s ease;
+color:rgb(0, 0, 0);
+letter-spacing:0.5px;
+}
+.btn:hover{transform: translateY(-3px) scale(1.05); box-shadow:0 6px 14px rgba(0,0,0,0.3)}
+.btn:active{transform: scale(0.95)}
+
+
+.btn.good{background: var(--good)}
+.btn.average{background: var(--average)}
+.btn.bad{background: var(--bad)}
+
+
+.results{
+margin-top:28px;
+background: rgba(255,255,255,0.08);
+padding:20px;
+border-radius:14px;
+border: 1px solid rgba(255,255,255,0.15);
+backdrop-filter: blur(10px);
+}
+.results h2{margin-bottom:12px; font-size:1.5rem; text-align:center}
+.result-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.15); font-size:1rem}
+.result-row:last-child{border-bottom:none}
+.result-row.total{margin-top:14px; border-top:1px solid rgba(255,255,255,0.25); padding-top:12px; font-size:1.2rem; font-weight:600;}
+
+
+.controls{display:flex;justify-content:center;margin-top:22px}
+.btn.reset{
+background: var(--reset);
+padding:12px 20px;
+border-radius:12px;
+font-size:16px;
+font-weight:600;
+}
+
+
+.footer{margin-top:20px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+
+@media (max-width:560px){
+.buttons{flex-direction:column}
+.btn{font-size:16px}
+}
